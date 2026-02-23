@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scarix Messenger</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        #chat { margin: 20px; padding: 10px; border: 1px solid #ccc; height: 300px; overflow-y: scroll; }
+        #input { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Scarix Messenger</h1>
+    <div id="chat"></div>
+    <input type="text" id="message" placeholder="Type your message here...">
+    <button id="send">Send</button>
+    <button id="joke">Get a Joke</button>
+
+    <script>
+        const chat = document.getElementById('chat');
+        const sendButton = document.getElementById('send');
+        const jokeButton = document.getElementById('joke');
+        const messageInput = document.getElementById('message');
+
+        sendButton.onclick = function() {
+            const message = messageInput.value;
+            chat.innerHTML += `<div>${message}</div>`;
+            messageInput.value = '';
+        };
+
+        jokeButton.onclick = function() {
+            fetch('https://official-joke-api.appspot.com/random_joke')
+                .then(response => response.json())
+                .then(joke => {
+                    chat.innerHTML += `<div><em>${joke.setup} - ${joke.punchline}</em></div>`;
+                });
+        };
+    </script>
+</body>
+</html>
